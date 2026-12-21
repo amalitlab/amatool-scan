@@ -68,7 +68,7 @@ describe('auth + surface', () => {
   it('describes itself on /info', async () => {
     const res = await request(app).get('/info').set(auth).expect(200);
     expect(res.body).toMatchObject({
-      name: 'hadrontool-scan',
+      name: 'amatool-scan',
       contract: 'scan@1',
       operations: ['scan'],
       engine: { name: 'clamav', reachable: true },

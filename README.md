@@ -1,6 +1,6 @@
-# hadrontool-scan
+# amatool-scan
 
-Stateless malware-scan capability tool for [hadron-server](https://github.com/hadron-memory/hadron-server) (#896). Receives an already-authorized scan request carrying a **presigned GET URL**, streams the bytes into **ClamAV** (`clamd` INSTREAM), and returns a verdict. Hadron-blind: no DB, no object-storage credentials, no identity — hadron-server is the front door and runs all authorization before calling here.
+Stateless malware-scan capability tool for [amalit-server](https://github.com/amalitlab/hadron-server) (#896). Receives an already-authorized scan request carrying a **presigned GET URL**, streams the bytes into **ClamAV** (`clamd` INSTREAM), and returns a verdict. Hadron-blind: no DB, no object-storage credentials, no identity — amalit-server is the front door and runs all authorization before calling here.
 
 ## Contract — `scan@1` (provider-neutral)
 
@@ -20,13 +20,13 @@ POST /ops/scan            (bearer: SCAN_TOOL_TOKEN)
 
 `verdict: "error"` is retryable — core leaves the asset `PENDING` and its sweep retries. Only malformed input is a 4xx. Scanning is idempotent; callers may retry freely (unlike the SMS tool).
 
-Nothing in the envelope names ClamAV except the informational `engine` block, so a hosted multi-engine scanner can replace this implementation without touching hadron-server.
+Nothing in the envelope names ClamAV except the informational `engine` block, so a hosted multi-engine scanner can replace this implementation without touching amalit-server.
 
 ## Architecture
 
 Two containers, both internal-only on `komodo_default`:
 
-- **hadrontool-scan** (this repo) — thin Node service; speaks the clamd wire protocol directly (`src/clamd.ts`, zero dependencies — no npm clamd wrapper, deliberately).
+- **amatool-scan** (this repo) — thin Node service; speaks the clamd wire protocol directly (`src/clamd.ts`, zero dependencies — no npm clamd wrapper, deliberately).
 - **clamav** — official [`clamav/clamav`](https://hub.docker.com/r/clamav/clamav) image (1.4 LTS), ~1.5 GB signature-loaded daemon with its own `freshclam` update cycle. Reached via `CLAMD_HOST`/`CLAMD_PORT`.
 
 **clamd.conf requirement:** `StreamMaxLength` must be ≥ `SCAN_MAX_BYTES` (the official image accepts `CLAMD_CONF_StreamMaxLength=30M` style env overrides), or clean large files come back as engine errors.

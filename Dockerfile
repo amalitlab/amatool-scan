@@ -1,8 +1,8 @@
-# hadrontool-scan — stateless malware-scan capability tool (ClamAV).
+# amatool-scan — stateless malware-scan capability tool (ClamAV).
 #
 # Built by Komodo from this repo's `main`, pushed to GHCR, deployed on the
 # `komodo_default` network as an INTERNAL-ONLY service: no Traefik router, no
-# public DNS. hadron-server reaches it by container name at
+# public DNS. amalit-server reaches it by container name at
 # http://hadrontool-scan:8080. Secrets are injected at runtime by Doppler
 # (`doppler run --`), matching the other services — Komodo sets only
 # DOPPLER_TOKEN.
@@ -33,7 +33,7 @@ ENV NODE_ENV=production \
 # deps. --include=dev is required because NODE_ENV=production (set above)
 # would otherwise make `npm ci` skip devDependencies (typescript/tsx) and the
 # build would fail with `tsc: not found`. COPY both tsconfigs — the build
-# runs `tsc -p tsconfig.build.json` (the hadrontool-twilio TS5058 lesson).
+# runs `tsc -p tsconfig.build.json` (the amatool-twilio TS5058 lesson).
 COPY package.json package-lock.json ./
 RUN npm ci --include=dev
 COPY tsconfig.json tsconfig.build.json ./

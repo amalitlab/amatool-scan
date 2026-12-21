@@ -1,5 +1,5 @@
 /**
- * SSRF guard for the scan URL. The only caller is hadron-server over the
+ * SSRF guard for the scan URL. The only caller is amalit-server over the
  * bearer-gated internal plane, and the URL it sends is a presigned GET it
  * minted itself — but a fetch-capable service must still refuse to be
  * steered at private sockets, so a compromised or misconfigured caller
@@ -16,7 +16,7 @@
  * ranges like CGNAT 100.64.0.0/10.
  *
  * SCAN_ALLOW_PRIVATE_NETWORKS=true is the supported self-hosted/dev
- * posture (local MinIO), mirroring hadrontool-home-assistant's flag.
+ * posture (local MinIO), mirroring amatool-home-assistant's flag.
  */
 
 import dns from 'node:dns';

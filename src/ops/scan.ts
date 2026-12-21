@@ -4,7 +4,7 @@
  *
  * Contract `scan@1` (provider-neutral: nothing in the envelope names
  * ClamAV except the informational `engine` block, so a hosted engine can
- * replace this implementation without touching hadron-server):
+ * replace this implementation without touching amalit-server):
  *
  *   request  { url: string, sizeBytes?: number, filename?: string }
  *   response { contract: 'scan@1',

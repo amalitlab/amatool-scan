@@ -33,7 +33,7 @@ const EnvSchema = z.object({
    * resolves to a private address (local MinIO). The hosted platform leaves
    * this unset: presigned URLs there point at a public endpoint, and a
    * fetch-capable tool on the internal network must not be steerable at
-   * internal services (hadrontool-home-assistant's supported-posture shape).
+   * internal services (amatool-home-assistant's supported-posture shape).
    */
   SCAN_ALLOW_PRIVATE_NETWORKS: z
     .enum(['true', 'false'])
