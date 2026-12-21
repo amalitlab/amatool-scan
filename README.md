@@ -1,6 +1,6 @@
 # amatool-scan
 
-Stateless malware-scan capability tool for [amalit-server](https://github.com/hadron-memory/hadron-server) (#896). Receives an already-authorized scan request carrying a **presigned GET URL**, streams the bytes into **ClamAV** (`clamd` INSTREAM), and returns a verdict. Amalit-blind: no DB, no object-storage credentials, no identity — amalit-server is the front door and runs all authorization before calling here.
+Stateless malware-scan capability tool for [amalit-server](https://github.com/amalitlab/hadron-server) (#896). Receives an already-authorized scan request carrying a **presigned GET URL**, streams the bytes into **ClamAV** (`clamd` INSTREAM), and returns a verdict. Hadron-blind: no DB, no object-storage credentials, no identity — amalit-server is the front door and runs all authorization before calling here.
 
 ## Contract — `scan@1` (provider-neutral)
 
