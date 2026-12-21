@@ -33,7 +33,7 @@ export function createApp(options: AppOptions = {}): Express {
   app.get('/info', auth, async (_req, res) => {
     const reachable = await ping(config.clamd);
     res.json({
-      name: 'hadrontool-scan',
+      name: 'amatool-scan',
       version: VERSION,
       operations: ['scan'],
       contract: 'scan@1',

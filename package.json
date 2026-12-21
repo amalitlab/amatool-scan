@@ -1,7 +1,7 @@
 {
-  "name": "@hadron/hadrontool-scan",
+  "name": "@amalit/amatool-scan",
   "version": "0.1.0",
-  "description": "Hadron malware-scan tool — stateless microservice that streams already-authorized object bytes into ClamAV (clamd INSTREAM) and returns a verdict.",
+  "description": "Amalit malware-scan tool — stateless microservice that streams already-authorized object bytes into ClamAV (clamd INSTREAM) and returns a verdict.",
   "type": "module",
   "main": "dist/index.js",
   "engines": {
